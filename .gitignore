@@ -1,0 +1,39 @@
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated output
+output/
+output_images/
+combined_blur_pages/
+combined_pages/
+data_in_boxes/
+fig_folder/
+gemini_ocr_output/
+gemini_output/
+images_with_description/
+merged_blockss/
+phy_pages/
+table_2_folder/
+table_folder/
+
+# Temporary files
+*.log
+temp/
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
