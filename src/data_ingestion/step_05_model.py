@@ -9,7 +9,6 @@ from google import genai
 from dotenv import load_dotenv
 from google.genai import types
 
-# ===================== SETTINGS =====================
 PAGES_FOLDER = Path("combined_blur_22_pages")    # combine_blurred.py ka output
 OUTPUT_FOLDER = Path("gemini_ocr_22_output")
 ALL_FILE = OUTPUT_FOLDER / "all_pages.json"   # saare pages ka ek hi output
@@ -18,7 +17,7 @@ MODEL = "gemini-2.5-flash"
 WAIT_SECONDS = 2
 MAX_RETRIES = 3
 
-# book ke naam jo header/footer me aate hain (chhote letters me), apne hisaab se jodo
+
 FOOTER_WORDS = {"science", "physics"}
 # ====================================================
 
@@ -162,22 +161,6 @@ def build_prompt(page, stacked, carry):
             .replace("<<PAGE>>", str(page)))
 
 
-# def ask_model(img_path, prompt):
-#     img = Image.open(img_path).convert("RGB")
-#     last_error = None
-#     for attempt in range(1, MAX_RETRIES + 1):
-#         try:
-#             response = client.models.generate_content(
-#                 model=MODEL,
-#                 contents=[img, prompt],
-#                 config={"temperature": 0, "response_mime_type": "application/json"},
-#             )
-#             return response.text or ""
-#         except Exception as e:
-#             last_error = e
-#             print(f"  error (try {attempt}/{MAX_RETRIES}):", e)
-#             time.sleep(WAIT_SECONDS * attempt * 3)
-#     raise last_error
 
 def ask_model(img_path, prompt):
     img = Image.open(img_path).convert("RGB")
@@ -193,12 +176,7 @@ def ask_model(img_path, prompt):
                     max_output_tokens=32768,
                     thinking_config=types.ThinkingConfig(thinking_budget=2048),
                 ),
-                # config=types.GenerateContentConfig(
-                #     temperature=0,
-                #     response_mime_type="application/json",
-                #     max_output_tokens=32768,
-                #     thinking_config=types.ThinkingConfig(thinking_budget=0),
-                # ),
+                
             )
 
             text = response.text or ""
@@ -219,9 +197,8 @@ def ask_model(img_path, prompt):
 
 
 def parse_page(raw, page):
-    """Model ka jawab -> [start marker] + chunks (hash_id ke saath) + [end marker]."""
     data = json.loads(clean_json(raw))
-    if isinstance(data, dict):                       # kabhi {"chunks": [...]} aata hai
+    if isinstance(data, dict):                       
         data = next((v for v in data.values() if isinstance(v, list)), [])
     if not isinstance(data, list):
         raise ValueError("list nahi mili")
