@@ -10,9 +10,9 @@ merged_folder = Path("merged_2_blockss")     # jo images Gemini ko jaani hain (b
 output_folder = Path("combined_blur_22_pages")
 output_folder.mkdir(exist_ok=True)
 
-BLUR_RADIUS = 8        # zyada = zyada blur
-PAD = 8                # heading box ke charo taraf extra saaf jagah (pixels)
-BANNER = True          # dono pages ke beech ek patti
+BLUR_RADIUS = 8       
+PAD = 8              
+BANNER = True         
 BANNER_HEIGHT = 60
 GAP = 0
 
@@ -134,58 +134,3 @@ for i in range(1, len(files)):
 
 print("done")
 
-
-# from pathlib import Path
-# import re
-# from PIL import Image
-
-# input_folder = Path("merged_blockss")          # jin images ko jodna hai
-# output_folder = Path("combined_pages")
-# output_folder.mkdir(exist_ok=True)
-
-# VERTICAL = True            # True = upar-neeche, False = side by side
-# START_PAIRS_FROM = 1       # 1 = pair (1,2) se shuru, 2 = pair (2,3) se shuru
-# GAP = 0                    # dono images ke beech ka khali gap (pixels)
-
-
-# def natural_key(p):
-#     return [int(t) if t.isdigit() else t.lower()
-#             for t in re.split(r"(\d+)", p.stem)]
-
-
-# def combine(a, b):
-#     if VERTICAL:
-#         w = max(a.width, b.width)
-#         canvas = Image.new("RGB", (w, a.height + GAP + b.height), "white")
-#         canvas.paste(a, (0, 0))
-#         canvas.paste(b, (0, a.height + GAP))
-#     else:
-#         h = max(a.height, b.height)
-#         canvas = Image.new("RGB", (a.width + GAP + b.width, h), "white")
-#         canvas.paste(a, (0, 0))
-#         canvas.paste(b, (a.width + GAP, 0))
-#     return canvas
-
-
-# files = sorted((p for p in input_folder.iterdir()
-#                 if p.suffix.lower() in {".png", ".jpg", ".jpeg"}),
-#                key=natural_key)
-# print("images:", len(files))
-
-# if not files:
-#     raise SystemExit("input folder me koi image nahi mili")
-
-# # page 1 akela, combine nahi
-# first = Image.open(files[0]).convert("RGB")
-# first.save(output_folder / f"{files[0].stem}.png")
-# print("saved single:", files[0].stem)
-
-# # pairs: (1,2), (2,3), (3,4) ...
-# for i in range(START_PAIRS_FROM - 1, len(files) - 1):
-#     a = Image.open(files[i]).convert("RGB")
-#     b = Image.open(files[i + 1]).convert("RGB")
-#     out = output_folder / f"{files[i].stem}__{files[i + 1].stem}.png"
-#     combine(a, b).save(out)
-#     print("saved", out.name)
-
-# print("done")

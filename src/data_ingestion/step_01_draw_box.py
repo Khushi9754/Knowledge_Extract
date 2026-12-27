@@ -93,7 +93,7 @@ for page_file in page_files:
         color = colors.get(label, (128, 128, 128))
         x1, y1, x2, y2 = [int(v) for v in box["coordinate"]]
 
-        # ---- crop figure / table from the ORIGINAL page ----
+        #crop figure / table from the ORIGINAL page ----
         if label in CROP_DIRS:
             cx1, cy1 = max(0, x1), max(0, y1)
             cx2, cy2 = min(W, x2), min(H, y2)
